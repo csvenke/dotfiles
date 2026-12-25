@@ -222,11 +222,11 @@
         "treefmt-nix": "treefmt-nix"
       },
       "locked": {
-        "lastModified": 1797034791,
-        "narHash": "sha256-T5oJnTGMe8IZ7hZ8b4v6TAvWhJAJXcXisH65sWn/qW0=",
+        "lastModified": 1798126666,
+        "narHash": "sha256-ANGygAL+6U44ry5jv4oGUuBi4lWcIH5KjugGs6DEnZQ=",
         "owner": "csvenke",
         "repo": "neovim-flake",
-        "rev": "1c363e4c54cf67021d0f24dc5844d21e4f6a9c62",
+        "rev": "704354eca6538b39338983d9e1ee069447809a94",
         "type": "github"
       },
       "original": {
