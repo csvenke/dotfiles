@@ -1,13 +1,12 @@
 {
   "theme": "nordic",
   "defaultProvider": "github-copilot",
-  "defaultModel": "kimi-k3",
+  "defaultModel": "gemini-4-neon",
   "defaultThinkingLevel": "high",
   "tuiMode": "fullscreen",
   "hideThinkingBlock": true,
-  "lastChangelogVersion": "1.5.2",
+  "lastChangelogVersion": "1.12.0",
   "enableSkillCommands": false,
-  "showCacheMissNotices": true,
   "treeFilterMode": "user-only",
   "defaultTools": ["+codemode"],
   "prompts": [
@@ -17,5 +16,11 @@
   "skills": [
     "~/.nix-profile/share/mempalace/skills",
     "~/.nix-profile/share/archify/skills"
-  ]
+  ],
+  "notices": {
+    "cacheMisses": true,
+    "cacheWarming": true,
+    "compactionCosts": true,
+    "reasoningDrops": true
+  }
 }

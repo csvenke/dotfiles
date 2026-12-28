@@ -23,16 +23,16 @@ let
       pname = "pi-direnv";
       owner = "edmundmiller";
       repo = "dotfiles";
-      rev = "ac2fc2165e60ac30d6f1b55c0496b0710f681ddf";
+      rev = "3c0c1b34c029661aea823558147176244c8c6849";
       rootDir = "packages/pi-packages/pi-direnv";
-      hash = "sha256-sWAT2FTM4khch4xv/O94U2VVLqdXPPF/0/SKkUc63ew=";
+      hash = "sha256-IXRocuhYxquKnrYOcNpIzorSwdsfQc8boOelpT668/E=";
     })
     (mkGitHubPiExtension {
       pname = "pi-subagents";
-      version = "0.80.0";
+      version = "0.91.0";
       owner = "nicobailon";
       repo = "pi-subagents";
-      hash = "sha256-/XjtoCIQu1c0DwOM+aeWWBmyk7JFuQWB10o9RLJk/kU=";
+      hash = "sha256-OuqiWwfX6fuO5z1Bfimtv2mIvp8nAeCdeSPVGcCB+UE=";
     })
     (mkLocalPiExtension {
       npmRoot = ./pi-tidy;
@@ -40,21 +40,21 @@ let
   ];
 
   pi-pinned = pi-coding-agent.overrideAttrs (old: rec {
-    version = "1.5.2";
+    version = "1.12.0";
     src = fetchFromGitHub {
       owner = "earendil-works";
       repo = "pi";
-      tag = "v1.5.2";
-      hash = "sha256-0dKtABQqfvCLF0WOydu5rpycMqC+N8Pc9Ex4BWKElyw=";
+      tag = "v1.12.0";
+      hash = "sha256-ivbJVyL22LtbPofPM7DuOa0G54Vq6iHL6gAtwnRBVfk=";
     };
     npmDeps = fetchNpmDeps {
       inherit src;
       name = "pi-coding-agent-${version}-npm-deps";
-      hash = "sha256-uHehffbEB2uU9U9uSpfWojzxvQyqeicbh/esCwk4neQ=";
+      hash = "sha256-JWqS+tRJQpaG5Jnb2+8ECpWKoDSmLWl4WOYA3ngzqqQ=";
     };
     modelData = fetchurl {
-      url = "https://registry.npmjs.org/@earendil-works/pi-ai/-/pi-ai-1.5.2.tgz";
-      hash = "sha256-1XFe+oNMI7/fEKBCtJ307hacyZAAvxbXmY+rLVM7Rfg=";
+      url = "https://registry.npmjs.org/@earendil-works/pi-ai/-/pi-ai-1.12.0.tgz";
+      hash = "sha256-3qgR1nWpa3LXD3V+3Vzp/dV8MUt/qiAqxXDSZFMonAM=";
     };
   });
 

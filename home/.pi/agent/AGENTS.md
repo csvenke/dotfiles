@@ -8,8 +8,8 @@ changes. Change files only when asked or after I approve a plan; unsure → ask.
 ## Codemode and MCP tools
 
 MCP tools are flat: `tools.mcp__<server>__<tool>`. Their signatures are
-hidden — `await describeTool(name)` before the first call. `searchTools` and
-`describeTool` are async.
+hidden — check them with `await api(...)` (by namespace, tool name, or
+`{ query, namespace? }`) before the first call.
 
 ## Verify APIs (context7, via codemode)
 
