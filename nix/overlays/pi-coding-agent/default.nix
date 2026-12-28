@@ -34,13 +34,6 @@ let
       repo = "pi-subagents";
       hash = "sha256-/XjtoCIQu1c0DwOM+aeWWBmyk7JFuQWB10o9RLJk/kU=";
     })
-    (mkGitHubPiExtension {
-      pname = "pi-web-access";
-      version = "0.37.0";
-      owner = "nicobailon";
-      repo = "pi-web-access";
-      hash = "sha256-iD8q2t6OdbVmV7BKaKn8EhNqCeMnv25WyZNuVOEI9bw=";
-    })
     (mkLocalPiExtension {
       npmRoot = ./pi-tidy;
     })
