@@ -31,25 +31,25 @@ Always:
   timeout is inconclusive: rerun longer; never count it as a failure.
 - mempalace unavailable → continue, mark `memory: degraded`, never invent
   memories.
-- All implementation happens in this session. Subagents are only `explore`
-  (recon) and `reviewer`. One fails to launch → retry once, else stop and
-  debrief.
+- All implementation happens in this session. Subagents are only recon
+  (`explore` in OpenCode, `scout` in Pi) and `reviewer`. One fails to
+  launch → retry once, else stop and debrief.
 - Rework budget: each task and the final review get one cycle, whatever
   triggered it (gates or review) — fix, re-gate, re-review in the same
   reviewer session. Still failing → park.
 
 After approval:
 
-- Never block on the user: no question tool, no `.env` reads. Missing
+- Never block on the user: no questions, no `.env` reads. Missing
   decision → answer from the plan, else park.
 
 ## 1. Plan
 
 1. Recall memory (`mempalace-recall` skill, this repo's wing): prior
    decisions, gotchas, likely files.
-2. Recon the code yourself; use parallel `explore` subagents for unfamiliar
-   areas, one question each. Find the exact gate commands or `none` —
-   never guess.
+2. Recon the code yourself; use parallel recon subagents (`explore` in
+   OpenCode, `scout` in Pi) for unfamiliar areas, one question each. Find
+   the exact gate commands or `none` — never guess.
 3. Shape the goal and wait for a reply. Answer _how_ yourself; ask the user
    only _what_ and _why_. Ground every point in code, memory, or cost,
    never taste:
@@ -58,8 +58,8 @@ After approval:
      approaches, recommend one.
    - Scope: smallest valuable slice; >~6 tasks or unrelated concerns →
      split missions; trivial → say /mission is overkill.
-   - ≤5 plan-changing questions via the question tool, each with a
-     recommended default.
+   - ≤5 plan-changing questions (via the question tool if available,
+     otherwise directly in chat), each with a recommended default.
 
    Raise each concern once; if overruled, record it as an accepted risk.
    Nothing to raise → shaping and plan in one message.
@@ -69,15 +69,17 @@ After approval:
    low|medium|high, new module/interface/dependency?); gate commands;
    non-goals; memory conflicts; assumptions; accepted risks. Revisions
    show only diffs.
-5. HARD STOP: ask `Approve this plan?` (Approve / Request changes) with the
-   question tool. Only an explicit Approve counts.
+5. HARD STOP: ask `Approve this plan?` (Approve / Request changes) via
+   the question tool if available, otherwise in chat and wait for a reply.
+   Only an explicit Approve counts.
 6. On approval, write the plan verbatim to
-   `~/.local/state/opencode/missions/<YYYY-MM-DD>-<slug>.md` (append `-2`
-   if taken) and rename the session `mission: <slug>`. Slug: 2–4
-   kebab-case words naming the outcome, prefixed with the repo's short
-   name. Frontmatter values unquoted: `repo` (git common dir, below),
-   `worktree` (`git rev-parse --show-toplevel`), `branch`, `base_commit`,
-   `session_id`, `status: running`.
+   `~/.local/state/missions/<YYYY-MM-DD>-<slug>.md` (append `-2` if
+   taken) and rename the session `mission: <slug>` if a session-rename tool
+   is available. Slug: 2–4 kebab-case words naming the outcome, prefixed
+   with the repo's short name. Frontmatter values unquoted: `repo` (git
+   common dir, below), `worktree` (`git rev-parse --show-toplevel`),
+   `branch`, `base_commit`, `session_id` (in Pi, read `$PI_SESSION_ID`
+   via shell), `status: running`.
 
    ```sh
    git rev-parse --path-format=absolute --git-common-dir
@@ -89,7 +91,7 @@ After approval:
    first task without a recorded verdict:
 
    ```sh
-   grep -lxF "status: running" ~/.local/state/opencode/missions/*.md | xargs -r grep -lxF "worktree: $(git rev-parse --show-toplevel)" | xargs -r ls -t | head -n1
+   grep -lxF "status: running" ~/.local/state/missions/*.md | xargs -r grep -lxF "worktree: $(git rev-parse --show-toplevel)" | xargs -r ls -t | head -n1
    ```
 
 ## 2. Execute
@@ -104,20 +106,23 @@ next.
    Nix flakes see only tracked files: `git add -N` new files if needed.
 2. Review with a fresh `reviewer`. Brief: the task's criteria verbatim, its
    files, new untracked files. Run the test commands it reports. High risk
-   or new interface → `model: github-copilot/claude-opus-5.5#high`
-   (intended override), focus on invariants, security, failure modes. No
-   behavior change → may defer to the next or final review.
+   or new interface → `github-copilot/claude-opus-5.5` at `high` thinking
+   (`#high` in OpenCode, `:high` in Pi — intended override), focus on
+   invariants, security, failure modes. No behavior change → may defer to
+   the next or final review.
 3. Triage: 🚨 → rework. ⚠️ → rework only for a criteria violation,
    correctness bug, regression, or missing error path (in doubt: rework);
    else debrief. 💡 → debrief. ❓ → answer from the plan, else park.
 
 ## 4. Close
 
-1. Final review (multi-task only): fresh `reviewer` on opus#high (default
-   sonnet for small missions) with objective, plan, one line per task,
-   settled findings (don't re-raise), all changed files. Cross-cutting
-   only: task interactions, inconsistency, duplication, drift, scope creep,
-   merge readiness. Triage as above; unresolved after rework → debrief.
+1. Final review (multi-task only): fresh `reviewer` on
+   `github-copilot/claude-opus-5.5` at `high` thinking (`#high` in
+   OpenCode, `:high` in Pi; default sonnet for small missions) with
+   objective, plan, one line per task, settled findings (don't re-raise),
+   all changed files. Cross-cutting only: task interactions, inconsistency,
+   duplication, drift, scope creep, merge readiness. Triage as above;
+   unresolved after rework → debrief.
 2. Final full gate run must pass.
 3. Memory writeback (per `mempalace-recall`; check duplicates first):
    decisions with rejected alternatives, gotchas as symptom → cause → fix,

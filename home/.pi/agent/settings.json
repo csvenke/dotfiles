@@ -10,6 +10,10 @@
   "showCacheMissNotices": true,
   "treeFilterMode": "user-only",
   "defaultTools": ["+codemode"],
+  "prompts": [
+    "~/.config/opencode/commands/mission.md",
+    "~/.config/opencode/commands/mission-abort.md"
+  ],
   "skills": [
     "~/.nix-profile/share/mempalace/skills",
     "~/.nix-profile/share/archify/skills"
