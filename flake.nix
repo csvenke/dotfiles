@@ -8,17 +8,15 @@
       url = "github:numtide/treefmt-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    dev-cli = {
-      url = "github:csvenke/dev-cli";
+    bloodworks = {
+      url = "github:csvenke/bloodworks";
       inputs.nixpkgs.follows = "nixpkgs";
-    };
-    llm-cli = {
-      url = "github:csvenke/llm-cli";
-      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.flake-parts.follows = "flake-parts";
     };
     neovim = {
       url = "github:csvenke/neovim-flake";
       inputs.nixpkgs.follows = "nixpkgs";
+      inputs.flake-parts.follows = "flake-parts";
     };
   };
 
@@ -66,8 +64,7 @@
 
           flakePackages = [
             inputs.neovim.packages.${system}.default
-            inputs.llm-cli.packages.${system}.default
-            inputs.dev-cli.packages.${system}.default
+            inputs.bloodworks.packages.${system}.default
           ];
         in
         {
