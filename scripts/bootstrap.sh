@@ -17,6 +17,19 @@ fi
 
 stow -v --dir="$DOTFILES_PATH/home" --target="$HOME" --adopt --restow .
 
+for profile in "$DOTFILES_PATH"/profiles/*/; do
+  if [ ! -x "$profile/detect" ] || ! "$profile/detect"; then
+    continue
+  fi
+  echo "dotfiles: applying profile $(basename "$profile")"
+  if [ -d "$profile/home" ]; then
+    stow -v --dir="$profile/home" --target="$HOME" --adopt --restow .
+  fi
+  if [ -x "$profile/setup.sh" ]; then
+    "$profile/setup.sh"
+  fi
+done
+
 profile_json="$(nix profile list --json)"
 if jq -e '.elements | has("dotfiles")' <<<"$profile_json" &>/dev/null; then
   nix profile upgrade dotfiles

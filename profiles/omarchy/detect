@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+
+[ -d "$HOME/.local/share/omarchy" ] || [ -d /usr/share/omarchy ]
