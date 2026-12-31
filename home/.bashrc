@@ -317,9 +317,7 @@ if _has_cmd "tmux"; then
 fi
 
 if _has_cmd "dev"; then
-  alias d='dev'
-  alias dd='dev'
-  alias dc='cd $(dev -p)'
+  eval "$(dev --shell-init bash)"
 fi
 
 if _has_cmd "sap"; then
