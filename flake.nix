@@ -8,8 +8,8 @@
       url = "github:numtide/treefmt-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    bloodworks = {
-      url = "github:csvenke/bloodworks";
+    bloodcraft = {
+      url = "github:csvenke/bloodcraft";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.flake-parts.follows = "flake-parts";
     };
@@ -64,7 +64,7 @@
 
           flakePackages = [
             inputs.neovim.packages.${system}.default
-            inputs.bloodworks.packages.${system}.default
+            inputs.bloodcraft.packages.${system}.default
           ];
         in
         {
