@@ -6,10 +6,13 @@
   "session": {
     "sidebar": "hide",
     "scrollbar": true,
-    "new_location": "launch"
+    "new_location": "launch",
+    "grouping": "auto",
+    "verbosity": "medium"
   },
   "tabs": {
     "layout": "horizontal",
-    "scope": "global"
+    "scope": "global",
+    "mode": "auto"
   }
 }
